@@ -1,0 +1,38 @@
+v2.0.20 (2026-12-01)
+
+Supported units: E180 and C90A build, and pass the control simulator tests. Tested on one unit as v2.0.19-RC1/RC2
+(USB-free update over SSH, control and iot flashed); the OPSS and LWT changes not yet exercised on hardware.
+
+Summary: The v2.0.19 release candidates (RC1, RC2) as a release.
+Control: the oil pressure safety switch (OPSS, E180) is checked only once the compressor has run for 120 s
+(fault_oil_switch_start_delay_ms, was 10 s), then trips after 5 s of low oil. It is a saved setting: a unit that
+already has saved settings keeps 10 s until fault_oil_switch_start_delay_ms is set to 120000 and saved
+(nv_data_save), or the unit's config is reset. The ambient cap on the LWT target now lifts again when the ambient
+warms up, and enable_lwt_limiting turns the cap off (on for the C90A, off for the E180 after a config reset).
+Phase C voltage filtering used phase B's value.
+HMI: no startup splash screen; in MCP6 the main button stops the unit as well as raising Local Stop, and runs it
+when MCP control is disabled.
+HMI setup: hpc-gateway-ports forwards 5324/5325 to the HPC on every HMI address (run hpc-gateway-ports.sh install on
+a provisioned unit to get it). New: hmi_provisioning/hpc-ssh-update.py installs a release or a local build over
+SSH, asking for the password once (HOWTO 3.4).
+Flash control and iot with this release.
+
+Changes since v2.0.18 (v2.0.19-RC1 and RC2 included):
+- [UPDATE] Version 2.0.20 (51d0484a)
+- [DOCS] Alarm summary: OPSS start delay is 120 s (f162df29)
+- Raise OPSS start delay to 120 s (b6e009b6)
+- [UPDATE] HMI: hpc-ssh-update.py asks for the SSH password once (8e60c6b1)
+- [UPDATE] Version 2.0.19 (ae98eef6)
+- [DOCS] MCP 1.406.04 project files and findings; registers the HMI writes to the MCP (097ea74f)
+- [FEATURE] HMI: install a release or a local build over SSH (hpc-ssh-update.py) (c6e0e1d2)
+- [FIX] Control: the LWT ambient cap follows the ambient both ways; enable_lwt_limiting (598fa4c5)
+- [UPDATE] HMI: in MCP6 the main button also drives the cycle bit (e083fcb0)
+- added more unit test to improved code coverage (e6fb217f)
+- bug fix (51f8fbaa): control power.c, phase C voltage filter used phase B
+- wip (cb4a8b0f): release_documentation/ Word documents
+- [TEST] Control state tests: one test per alarm bit (d8a34b08)
+- [FEATURE] Docs: generate the alarms document's bit table from the code (3c610c57)
+- [UPDATE] HMI: remove the startup splash screen; start straight on Home (ba0c8436)
+- [FEATURE] HMI: HPC gateway ports answer on every HMI address, not just MCP (f0b5273e)
+- wip (57799f08): iot dependencies.lock (since reverted to ESP-IDF 5.4.3)
+- [TEST] Control state tests: host simulator, .ctest runner, generator, CI (bff738c1)
