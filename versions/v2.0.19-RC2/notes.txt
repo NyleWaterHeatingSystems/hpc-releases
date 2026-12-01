@@ -1,0 +1,13 @@
+v2.0.19-RC2 (2026-12-01)
+
+Supported units: E180 and C90A build, and pass the control simulator tests; not yet tested on hardware.
+
+Summary: Everything in v2.0.19-RC1, plus: the oil pressure safety switch (OPSS, E180) is now checked only once
+the compressor has run for 120 s (fault_oil_switch_start_delay_ms, was 10 s), then trips after 5 s of low oil as
+before. hpc-ssh-update.py asks for the SSH password once. The HMI app is unchanged from RC1 apart from the build;
+flash control (and iot, for matching versions) with this release.
+
+Changes since v2.0.19-RC1:
+- [DOCS] Alarm summary: OPSS start delay is 120 s (f162df29)
+- Raise OPSS start delay to 120 s (b6e009b6)
+- [UPDATE] HMI: hpc-ssh-update.py asks for the SSH password once (8e60c6b1)
