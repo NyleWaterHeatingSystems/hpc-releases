@@ -1,0 +1,14 @@
+v2.0.21-RC1 (2026-12-02)
+
+Supported units: all; the change is HMI-only and affects MCP6 sites. Not yet tested on hardware or against an MCP.
+
+Summary: HMI only. The registers the HMI writes into the MCP (400101-400120, +20 per unit) follow the MCP 1.406
+table (documents/MCP_HMI_Write_Registers_v1406.csv). On the wire the only change is that Unit Model (400118) is
+sent unsigned; values 1-9 are unchanged. Unit Model 400118, SP/MP 400119 (1 = SP) and Holding 400120 (1 = EWT
+holding) were already written. The HMI stays the Modbus client. Control and iot are unchanged from v2.0.20 apart
+from the version number.
+
+Changes since v2.0.20:
+- [UPDATE] Version 2.0.21 (846ac200)
+- [DOCS] Remove MCP register tables superseded by the v1406 table (44565d2d)
+- [UPDATE] HMI: MCP write registers follow the v1406 table (1b94640e)
