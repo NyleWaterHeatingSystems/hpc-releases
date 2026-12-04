@@ -1,0 +1,126 @@
+{
+  "release_version": "v2.0.22-RC1",
+  "release_datetime": "2026-12-04T15:59:34Z",
+  "source_repo": "git@github.com:NyleWaterHeatingSystems/HPC_Firmware.git",
+  "source_commit": "0108c40e1af4e4611d586e300ebdc76ee6e978e1",
+  "source_branch": "main",
+  "source_tag": "v2.0.22-RC1",
+  "requires_setup": null,
+  "breaking_changes": [
+    {
+      "since": "v2.0.11-RC1",
+      "kind": "full_kit",
+      "area": "setup",
+      "text": "Network changed from br0 to one fixed address per port, which only stock-hmi.py sets up."
+    },
+    {
+      "since": "v2.0.11-RC2",
+      "kind": "full_kit",
+      "area": "setup",
+      "text": "Apps before v2.0.11-RC2 can't install from a USB drive, so the panel couldn't be updated again from one."
+    },
+    {
+      "since": "v2.0.11-RC2",
+      "kind": "warning",
+      "area": "firmware",
+      "text": "Status packet and alarm bits changed: control and iot must run firmware from the same side of v2.0.11-RC2."
+    },
+    {
+      "since": "v2.0.11-RC2",
+      "kind": "warning",
+      "area": "gateway",
+      "text": "HMI variable table changed: regenerate hpc-gateway's conf with --remap, or it reads the wrong values."
+    },
+    {
+      "since": "v2.0.12-RC1",
+      "kind": "warning",
+      "area": "log_drive",
+      "text": "Log drive format changed: log drives must be re-provisioned on the Diagnostic page, which erases them."
+    },
+    {
+      "since": "v2.0.12-RC1",
+      "kind": "warning",
+      "area": "gateway",
+      "text": "HMI variable table changed: regenerate hpc-gateway's conf with --remap, or it reads the wrong values."
+    },
+    {
+      "since": "v2.0.13-RC1",
+      "kind": "warning",
+      "area": "firmware",
+      "text": "HMI-HPC packets changed: control and iot must run firmware from the same side of v2.0.13, or the HMI can't reach the HPC."
+    },
+    {
+      "since": "v2.0.13-RC1",
+      "kind": "warning",
+      "area": "gateway",
+      "text": "HMI variable table changed: regenerate hpc-gateway's conf with --remap, or it reads the wrong values."
+    },
+    {
+      "since": "v2.0.16",
+      "kind": "warning",
+      "area": "bms",
+      "text": "BMS Modbus registers and BACnet AI numbers changed: load FieldServer profile 8.00aA and remap the BMS points."
+    },
+    {
+      "since": "v2.0.16",
+      "kind": "warning",
+      "area": "gateway",
+      "text": "HMI variable table changed: regenerate hpc-gateway's conf with --remap, or it reads the wrong values."
+    },
+    {
+      "since": "v2.0.16",
+      "kind": "warning",
+      "area": "firmware",
+      "text": "Fault bits renumbered (Modbus/Defrost/Sensor Alarm removed): control and iot must run firmware from the same side of v2.0.16."
+    },
+    {
+      "since": "v2.0.17",
+      "kind": "warning",
+      "area": "gateway",
+      "text": "HMI variable table changed: regenerate hpc-gateway's conf with --remap, or it reads the wrong values."
+    },
+    {
+      "since": "v2.0.18",
+      "kind": "warning",
+      "area": "setup",
+      "text": "USB updates now read hpc-releases/. A panel set up with an older kit reads only releases/ until a current kit is run on it."
+    },
+    {
+      "since": "v2.0.22-RC1",
+      "kind": "warning",
+      "area": "firmware",
+      "text": "Firmware version word changed to carry the RC number: control, iot and HMI must all run v2.0.22-RC1 or later."
+    }
+  ],
+  "debs": null,
+  "components": {
+    "hmi": {
+      "file": "hmi_v2.0.22.bin",
+      "sha256": "79df339cf57b8a0fea95f0e22988958e8da1eab6ad8e68a999a00b65d1d9deca"
+    },
+    "hmi_service": {
+      "file": "hmi.service",
+      "sha256": "5c912b48d81435355206d61afd3f3d857f1bcd80c7f63485c143f148ed03e3bd"
+    },
+    "hmi_polkit_rules": {
+      "file": "hmi-networkmanager.rules",
+      "sha256": "e813ff79c6348404fee5a888c682b0f02252b9f9980b6892b451b89e05c21391"
+    },
+    "updater": {
+      "file": "hpc-usb-update.py",
+      "sha256": "bbe5e4fa300efcc87a603e8f2caae1946332356d51eece21222f3fa83ad40c50"
+    },
+    "iot": {
+      "file": "iot_v2.0.22.bin",
+      "sha256": "fe7b52e610f15abcdd7ff5464c730df9d02598d1d3774dcfe694a9c2db2e254a"
+    },
+    "control": {
+      "file": "control_v2.0.22.bin",
+      "sha256": "4d6d24bce18f09ade31d7aa417cd120056cd6da3f9f25963e7731313b3855516"
+    },
+    "assets": {
+      "dir": "assets",
+      "sha256": "1c460f7395474a57ca7f838e12511d15e0fc18aa9ea1df81286015bda3d0f049"
+    }
+  }
+}
