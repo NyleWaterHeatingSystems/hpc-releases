@@ -1,0 +1,23 @@
+v2.0.22-RC1 (2026-12-04)
+
+Supported units: all. Tested on a physical unit and passed (2026-12-04). Control, iot and HMI must all be updated
+together (see Breaking below).
+
+Summary: Control, iot and HMI now report the RC number with their version. The packed version word is
+major<<24 | minor<<16 | patch<<8 | rc (0xFF for a final release), so the Config page, log headers and the console
+"version" command show e.g. 2.000.022-RC1, and the iot's firmware-download check orders an RC before its final
+release. A version mismatch on the Config page now reads "(mismatch)" and no longer wraps. HMI: MCP Holding Status
+(400120) is also 1 while the remote-enable contact is open and the unit is idle (matching the status bar's "Remote
+Hold"), not only during EWT hold; contact demand mode is excluded.
+
+Breaking: the version word's format changed. Firmware before v2.0.22-RC1 misreads the new words (e.g. 2.0.22-RC1
+shows as 0.22.1) and an older iot won't push updates to a newer control chip, so update control, iot and HMI
+together. New firmware reads old-format versions correctly.
+
+Binaries: the exact control, iot and HMI builds that were tested (built 2026-12-02 13:39 from 0108c40e).
+
+Changes since v2.0.21-RC1:
+- [UPDATE] Version 2.0.22-RC1 (4321e65d)
+- [UPDATE] HMI: MCP Holding Status reports remote hold (4ecad2d4)
+- [UPDATE] Report the RC number in the firmware version word (49f0c2c5)
+- [DOCS] Reorganize documents/ and add spec/ for interface tables (71814bbe)
