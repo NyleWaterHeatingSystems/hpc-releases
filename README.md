@@ -44,6 +44,7 @@ A release folder is never changed after it is published. A fix gets a new versio
 | `source_repo`, `source_commit`, `source_branch`, `source_tag` | Exactly what the binaries were built from. `source_tag` is a tag in HPC_Firmware |
 | `source_provenance` | Only on releases made before source tracking (v2.0.10 and earlier): how the source commit was inferred |
 | `requires_setup` | Setup the release needs, or `null`. Any value makes USB updates refuse it and ask for a full kit |
+| `os` | `target`: the golden image's Debian release the app and debs are built for (`bookworm`, `trixie`). `tested_on`: `{os, image}` where it was tested on hardware, `image` being an `hpc-images` ID or `null`; `null` for an RC not yet tested. Releases before v2.0.22 have no `os` |
 | `breaking_changes` | From v2.0.12-RC2: all of HPC_Firmware's `BREAKING_CHANGES.json` up to this release. A USB update warns about each change between the installed release and this one, either way, and refuses a `full_kit` one |
 | `debs` | Bundled packages (target, folder, and each file's package, version, architecture and SHA-256), or `null` |
 | `components` | File name and SHA-256 of each binary, plus a combined SHA-256 of the `assets/` folder. From v2.0.18, `updater` is the USB updater (`hpc-usb-update.py`), which a USB update installs along with the app |
@@ -63,6 +64,8 @@ In HPC_Firmware:
 3. Run `tools/create_release.sh` for a final release, or `tools/create_release.sh <RC-Number>` for a release candidate.
    Add `--requires-setup <ver>` if the release needs a newer setup; USB updates then refuse it and ask for a full kit.
    Add `--debs <dir>` to bundle the app's dependency `.deb` files (see below).
+   A final release needs `--tested-on <os>[:<image ID>]`, e.g. `--tested-on trixie:golden-trixie-2026-12-10`: the OS
+   and golden image (its `hpc-images` ID) the release was tested on.
    The script expects this repository checked out next to HPC_Firmware; otherwise set `HPC_RELEASES_DIR` or pass `--releases-dir`.
 
 The script refuses to run if:
