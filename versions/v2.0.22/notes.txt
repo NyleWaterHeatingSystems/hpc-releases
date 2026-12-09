@@ -1,0 +1,44 @@
+v2.0.22 (2026-12-09)
+
+Supported units: all (C90A, E180; a C185A gets C90A's factory configuration on a config reset). Control, iot and HMI
+must all run v2.0.22-RC1 or later (see Breaking below).
+
+Tested on: Bookworm (golden image, Debian 12). The release candidates were tested on a physical unit on Bookworm;
+the changes since v2.0.22-RC2 listed below have been tested in CI and the simulators (control state tests and
+end-to-end), not yet on a physical unit. This is the last release tested on Bookworm: later releases are tested on
+the Trixie golden image.
+
+Summary: The v2.0.22 release candidates as a release, plus fixes found since RC2.
+Control: the status packet's discharge_temp carries the discharge line temperature (it carried the discharge
+pressure, so the HMI's data log showed the pressure twice). config_reset on a C185A applies C185A_config_vars.h, a
+copy of C90A's for now, instead of reporting the unit type unsupported.
+HMI: the data log records the warm tank sensor as "Warm Tank Temp" in place of "Top Tank Temp" (which logged the
+board's unused tank-top input). The Config and Factory pages unlock for 8 hours, not 72, and the unlock time is no
+longer saved. Console output no longer freezes the HMI when nobody reads it (each character waited 100 s instead of
+100 ms when the output buffer was full).
+HMI setup: the USB kit bundles the Bookworm packages again (main briefly pointed it at the Trixie packages, which
+don't install on Bookworm). /etc/hpc-release records the OS codename (HPC_OS). make-usb-kit.py and hpc-ssh-update.py
+take --release testing (hpc-releases/TESTING); hpc-ssh-update.py asks for the SSH password once. Release manifests
+record the OS a release is built for and tested on ("os").
+
+Breaking: unchanged from v2.0.22-RC1: the firmware version word carries the RC number, so update control, iot and
+HMI together when coming from before v2.0.22-RC1. Data logs name the warm tank column "Warm Tank Temp";
+e2e/replay_log.py reads logs from before and after.
+
+Binaries: built 2026-12-09 from d5ef1f09 (main), the commit tagged v2.0.22.
+
+Changes since v2.0.22-RC2:
+- [BUG FIX] e2e: HMI log tests on CI (user namespaces) (d5ef1f09)
+- [UPDATE] Release documentation to 2.0.22 (29814ada)
+- [UPDATE] POM for the E180, with screenshots from the e2e simulators (c7d3b8a7)
+- [BUG FIX] Data log temperatures and the 8-hour password unlock (11b5d08d)
+- [FEATURE] Record the OS a release is built for and tested on, and each unit's OS (44d0ce86)
+- [BUG FIX] USB kit: bundle the Bookworm packages again (1db41fcf)
+- [UPDATE] Control: C185A factory config, a copy of C90A's for now (382ffbd6)
+- [UPDATE] Version 2.0.22 (f4a59035)
+- e2e: tests with the real MCP-LA controller, also in CI (29dd0a38)
+- HMI: console output no longer blocks 100 s per character when full (90721394)
+- Docs: update release documentation to 2.0.22-RC2 (a096eb3d)
+- make usb for trixie (ad2edce4)
+- [UPDATE] hpc-ssh-update: ask for the HMI password once (0ac1184c)
+- [FEATURE] Releases: TESTING pointer for release candidates (b7d66871)
