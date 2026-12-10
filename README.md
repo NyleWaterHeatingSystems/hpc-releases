@@ -16,7 +16,6 @@ Releases are created by `tools/create_release.sh` in the
 ```
 hpc-releases/
 ├── CURRENT                       # Text file naming the release that passed release testing, e.g. v2.0.8
-├── TESTING                       # Text file naming the release under test (RC or final), e.g. v2.1.0-RC1
 ├── README.md                     # This document
 └── versions/                     # All releases, including release candidates
     ├── v2.0.8/
@@ -75,31 +74,27 @@ The script refuses to run if:
 - a final release is not on `main` in sync with `origin/main` (release candidates may come from any branch)
 - `VERSION` does not match the requested version, or a binary is older than the current commit
 
-It writes `versions/<release>/`, drafts `notes.txt` from the commits since the previous tag, points `TESTING` at the
-new release, and tags the source commit in HPC_Firmware. It never moves `CURRENT`.
+It writes `versions/<release>/`, drafts `notes.txt` from the commits since the previous tag, and tags the source
+commit in HPC_Firmware. It never moves `CURRENT`.
 Then:
 
 4. Complete `notes.txt` (see below).
 5. Push the tag from HPC_Firmware: `git push origin <release>`.
-6. Commit and push the new folder here, with `TESTING`.
+6. Commit and push the new folder here.
 7. Put the release through release testing (below). Once it passes, point `CURRENT` at it.
 
 ## Choosing the Release in Use
 
-Two one-line text files each hold the name of a folder in `versions/`:
+`CURRENT` is a one-line text file holding the name of a folder in `versions/`, e.g. `v2.0.8`: the release for the
+field. It only ever names a release that passed release testing, and only a person moves it, by hand. It is the
+default for `make-usb-kit.py` and `hpc-ssh-update.py`, and what a copy of this checkout on a USB drive installs (the
+panel's updater reads only `CURRENT`).
 
-- `CURRENT`, e.g. `v2.0.8`: the release for the field. It only ever names a release that passed release testing, and
-  only a person moves it, by hand. It is the default for `make-usb-kit.py` and `hpc-ssh-update.py`, and what a copy
-  of this checkout on a USB drive installs (the panel's updater reads only `CURRENT`).
-- `TESTING`, e.g. `v2.1.0-RC1`: the release under test, a release candidate or a final release.
-  `create_release.sh` points it at every release it makes.
-
-To test a release on one unit without changing what the field gets, use `TESTING` from HPC_Firmware's
-`hmi_provisioning/`:
+To test a release on one unit without changing what the field gets, name it, from HPC_Firmware's `hmi_provisioning/`:
 
 ```
-./hpc-ssh-update.py 192.168.0.3 --release testing                    # over SSH
-./make-usb-kit.py /run/media/$USER/<USB> --release testing --update-only   # a test USB drive
+./hpc-ssh-update.py 192.168.0.3 --release v2.1.0-RC1                    # over SSH
+./make-usb-kit.py /run/media/$USER/<USB> --release v2.1.0-RC1 --update-only   # a test USB drive
 ```
 
 A test drive gets its own `CURRENT` naming the release under test, so label it: any HMI it is plugged into offers that
@@ -112,8 +107,8 @@ older tested release:
 echo v2.0.8 > CURRENT
 ```
 
-`CURRENT` and `TESTING` are plain files rather than a symlink because this repository travels on USB sticks, and FAT/exFAT
-cannot store symlinks. For the same reason, do not rely on file permissions surviving a copy: the installer must
+`CURRENT` is a plain file rather than a symlink because this repository travels on USB sticks, and FAT/exFAT cannot
+store symlinks. For the same reason, do not rely on file permissions surviving a copy: the installer must
 mark the HMI binary executable itself.
 
 ## Bundled Dependencies
