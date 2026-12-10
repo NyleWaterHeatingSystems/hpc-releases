@@ -5,7 +5,7 @@ Each release consists of three binaries (HMI, control, and iot) plus the HMI ass
 The binaries are kept here uncompressed, so a checkout can be copied onto an HMI as-is.
 
 To update HMIs from a USB drive, copy this whole checkout onto a FAT32 drive as `hpc-releases/`: the panel offers
-the release `CURRENT` names, the stable release (HPC_Firmware `hmi_provisioning/QUICKSTART_UPGRADE.md`). HMIs set up with a kit from
+the release `CURRENT` names, the one that passed release testing (HPC_Firmware `hmi_provisioning/QUICKSTART_UPGRADE.md`). HMIs set up with a kit from
 before 2026-11-24 look for a `releases/` folder instead, until a current kit is run on them.
 
 Releases are created by `tools/create_release.sh` in the
@@ -15,8 +15,8 @@ Releases are created by `tools/create_release.sh` in the
 
 ```
 hpc-releases/
-├── CURRENT                       # Text file naming the stable release, e.g. v2.0.8
-├── TESTING                       # Text file naming the release under test, e.g. v2.1.0-RC1
+├── CURRENT                       # Text file naming the release that passed release testing, e.g. v2.0.8
+├── TESTING                       # Text file naming the release under test (RC or final), e.g. v2.1.0-RC1
 ├── README.md                     # This document
 └── versions/                     # All releases, including release candidates
     ├── v2.0.8/
@@ -76,24 +76,25 @@ The script refuses to run if:
 - `VERSION` does not match the requested version, or a binary is older than the current commit
 
 It writes `versions/<release>/`, drafts `notes.txt` from the commits since the previous tag, points `TESTING` at the
-new release, and tags the source commit in HPC_Firmware. For a final release it also offers to point `CURRENT` at it.
+new release, and tags the source commit in HPC_Firmware. It never moves `CURRENT`.
 Then:
 
 4. Complete `notes.txt` (see below).
 5. Push the tag from HPC_Firmware: `git push origin <release>`.
-6. Commit and push the new folder here, with `TESTING` (and `CURRENT`, if it changed).
+6. Commit and push the new folder here, with `TESTING`.
+7. Put the release through release testing (below). Once it passes, point `CURRENT` at it.
 
 ## Choosing the Release in Use
 
 Two one-line text files each hold the name of a folder in `versions/`:
 
-- `CURRENT`, e.g. `v2.0.8`: the stable release, for the field. It is the default for `make-usb-kit.py` and
-  `hpc-ssh-update.py`, and what a copy of this checkout on a USB drive installs (the panel's updater reads only
-  `CURRENT`). `create_release.sh` offers to move it after a final release, never after a release candidate.
-- `TESTING`, e.g. `v2.1.0-RC1`: the release under test. `create_release.sh` points it at every release it makes, so
-  after a final release it names that release until the next candidate.
+- `CURRENT`, e.g. `v2.0.8`: the release for the field. It only ever names a release that passed release testing, and
+  only a person moves it, by hand. It is the default for `make-usb-kit.py` and `hpc-ssh-update.py`, and what a copy
+  of this checkout on a USB drive installs (the panel's updater reads only `CURRENT`).
+- `TESTING`, e.g. `v2.1.0-RC1`: the release under test, a release candidate or a final release.
+  `create_release.sh` points it at every release it makes.
 
-To try a release candidate on one unit without changing what the field gets, use `TESTING` from HPC_Firmware's
+To test a release on one unit without changing what the field gets, use `TESTING` from HPC_Firmware's
 `hmi_provisioning/`:
 
 ```
@@ -101,10 +102,11 @@ To try a release candidate on one unit without changing what the field gets, use
 ./make-usb-kit.py /run/media/$USER/<USB> --release testing --update-only   # a test USB drive
 ```
 
-A test drive gets its own `CURRENT` naming the candidate, so label it: any HMI it is plugged into offers that release.
+A test drive gets its own `CURRENT` naming the release under test, so label it: any HMI it is plugged into offers that
+release.
 
-A release candidate normally reaches the field as the final release made from it. To put any release in the field by
-hand, an RC included, or to roll back, point `CURRENT` at it and commit:
+When a release passes release testing, point `CURRENT` at it and commit. The same command rolls the field back to an
+older tested release:
 
 ```
 echo v2.0.8 > CURRENT
